@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akin Nanju — UI/UX Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F5F0E8;
+    --warm-white: #FAF8F4;
+    --charcoal: #1A1814;
+    --ink: #2D2A24;
+    --muted: #8A8375;
+    --accent: #C4A882;
+    --accent-deep: #9E7D54;
+    --line: rgba(26,24,20,0.1);
+    --line-strong: rgba(26,24,20,0.2);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    position: fixed;
+    width: 8px; height: 8px;
+    background: var(--charcoal);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width 0.2s, height 0.2s, background 0.2s;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 32px; height: 32px;
+    border: 1px solid rgba(26,24,20,0.4);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s, height 0.3s, border-color 0.3s;
+  }
+  body:has(a:hover) .cursor-ring,
+  body:has(button:hover) .cursor-ring {
+    width: 48px; height: 48px;
+    border-color: var(--accent-deep);
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 60px;
+    mix-blend-mode: multiply;
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    color: var(--charcoal);
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 60px 80px;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-tag::before {
+    content: '';
+    display: block;
+    width: 32px; height: 1px;
+    background: var(--muted);
+  }
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(72px, 8vw, 120px);
+    font-weight: 300;
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    color: var(--charcoal);
+    margin-bottom: 32px;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: var(--accent-deep);
+  }
+  .hero-desc {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 380px;
+    margin-bottom: 48px;
+  }
+  .hero-cta {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 32px;
+    background: var(--charcoal);
+    color: var(--cream);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.3s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--accent-deep); transform: translateY(-2px); }
+  .btn-secondary {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.2s;
+  }
+  .btn-secondary:hover { color: var(--charcoal); }
+  .btn-arrow { font-size: 16px; transition: transform 0.2s; }
+  .btn-secondary:hover .btn-arrow { transform: translateX(4px); }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-visual {
+    position: absolute;
+    inset: 0;
+    background: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(196,168,130,0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(196,168,130,0.08) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .hero-initials {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 320px;
+    font-weight: 300;
+    color: rgba(196,168,130,0.06);
+    line-height: 1;
+    user-select: none;
+    position: absolute;
+  }
+  .hero-badge {
+    position: absolute;
+    bottom: 80px;
+    right: 60px;
+    width: 120px; height: 120px;
+    border: 1px solid rgba(196,168,130,0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: spin 20s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .hero-badge svg {
+    position: absolute;
+  }
+  .hero-badge-center {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    animation: spin-reverse 20s linear infinite;
+  }
+  @keyframes spin-reverse { to { transform: rotate(-360deg); } }
+  .hero-scroll {
+    position: absolute;
+    bottom: 40px;
+    left: 60px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .scroll-line {
+    width: 40px; height: 1px;
+    background: var(--muted);
+    position: relative;
+    overflow: hidden;
+  }
+  .scroll-line::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: var(--charcoal);
+    animation: slide-line 2s ease-in-out infinite;
+  }
+  @keyframes slide-line { 0%{left:-100%} 100%{left:100%} }
+
+  /* MARQUEE */
+  .marquee-wrap {
+    border-top: 1px solid var(--line-strong);
+    border-bottom: 1px solid var(--line-strong);
+    overflow: hidden;
+    padding: 16px 0;
+    background: var(--warm-white);
+  }
+  .marquee-track {
+    display: flex;
+    gap: 0;
+    animation: marquee 30s linear infinite;
+    width: max-content;
+  }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  .marquee-item {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 0 32px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .marquee-dot {
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* SECTION BASE */
+  section { padding: 120px 60px; }
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 64px;
+  }
+  .section-label span {
+    font-size: 9px;
+    color: var(--accent);
+  }
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 5vw, 72px);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 40px;
+  }
+
+  /* ABOUT */
+  .about {
+    background: var(--warm-white);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .about-left .section-title em {
+    font-style: italic;
+    color: var(--accent-deep);
+  }
+  .about-text {
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.85;
+    color: var(--ink);
+    opacity: 0.75;
+    margin-bottom: 24px;
+  }
+  .about-right {
+    padding-top: 80px;
+  }
+  .about-stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--line);
+    margin-bottom: 48px;
+    border: 1px solid var(--line);
+  }
+  .about-stat {
+    background: var(--warm-white);
+    padding: 32px;
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 300;
+    color: var(--charcoal);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* SKILLS */
+  .skills-section {
+    background: var(--cream);
+    padding-top: 0;
+  }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--line-strong);
+    border: 1px solid var(--line-strong);
+  }
+  .skill-card {
+    background: var(--cream);
+    padding: 40px 32px;
+    transition: background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 2px;
+    background: var(--accent-deep);
+    transition: width 0.4s;
+  }
+  .skill-card:hover { background: var(--warm-white); }
+  .skill-card:hover::before { width: 100%; }
+  .skill-icon {
+    font-size: 28px;
+    margin-bottom: 20px;
+    display: block;
+  }
+  .skill-name {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--charcoal);
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+  .skill-desc {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    line-height: 1.6;
+  }
+
+  /* PROJECTS */
+  .projects-section {
+    background: var(--charcoal);
+    padding: 120px 60px;
+  }
+  .projects-section .section-label { color: rgba(245,240,232,0.3); }
+  .projects-section .section-label .section-line { background: rgba(245,240,232,0.1); }
+  .projects-section .section-title {
+    color: var(--cream);
+    margin-bottom: 0;
+  }
+  .projects-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 80px;
+  }
+  .projects-header-right {
+    font-size: 14px;
+    color: rgba(245,240,232,0.4);
+    font-weight: 300;
+    max-width: 260px;
+    line-height: 1.6;
+    text-align: right;
+  }
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+  .project-card {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    cursor: none;
+    background: #252320;
+  }
+  .project-card.large {
+    grid-column: span 2;
+    aspect-ratio: 21/9;
+  }
+  .project-img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.25,0.46,0.45,0.94), opacity 0.4s;
+    opacity: 0.7;
+  }
+  .project-card:hover .project-img { transform: scale(1.06); opacity: 0.5; }
+  .project-overlay {
+    position: absolute;
+    inset: 0;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background: linear-gradient(to top, rgba(26,24,20,0.9) 0%, transparent 60%);
+    transition: background 0.4s;
+  }
+  .project-card:hover .project-overlay {
+    background: linear-gradient(to top, rgba(26,24,20,0.95) 0%, rgba(26,24,20,0.3) 60%);
+  }
+  .project-num {
+    position: absolute;
+    top: 32px; right: 32px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: rgba(245,240,232,0.3);
+    letter-spacing: 0.15em;
+  }
+  .project-tags {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .project-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid rgba(196,168,130,0.3);
+    padding: 4px 10px;
+  }
+  .project-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--cream);
+    letter-spacing: -0.01em;
+    margin-bottom: 8px;
+  }
+  .project-card.large .project-title { font-size: 40px; }
+  .project-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: rgba(245,240,232,0.4);
+    letter-spacing: 0.1em;
+  }
+  .project-link-btn {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    width: 64px; height: 64px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+    text-decoration: none;
+    color: var(--charcoal);
+  }
+  .project-card:hover .project-link-btn { transform: translate(-50%, -50%) scale(1); }
+
+  /* PROCESS */
+  .process-section {
+    background: var(--warm-white);
+  }
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    margin-top: 64px;
+  }
+  .process-step {
+    background: var(--warm-white);
+    padding: 48px 36px;
+    position: relative;
+    transition: background 0.3s;
+  }
+  .process-step:hover { background: var(--cream); }
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 72px;
+    font-weight: 300;
+    color: rgba(196,168,130,0.2);
+    line-height: 1;
+    margin-bottom: 24px;
+    display: block;
+  }
+  .step-title {
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--charcoal);
+    margin-bottom: 12px;
+    letter-spacing: -0.02em;
+  }
+  .step-desc {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* CONTACT */
+  .contact-section {
+    background: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    min-height: 80vh;
+  }
+  .contact-left .section-title em {
+    font-style: italic;
+    color: var(--accent-deep);
+  }
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border-top: 1px solid var(--line);
+  }
+  .contact-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    color: var(--charcoal);
+    transition: padding-left 0.3s;
+  }
+  .contact-link:hover { padding-left: 16px; }
+  .contact-link-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .contact-link-icon {
+    width: 40px; height: 40px;
+    background: var(--line);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    transition: background 0.3s;
+  }
+  .contact-link:hover .contact-link-icon { background: var(--accent); }
+  .contact-link-name {
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  .contact-link-handle {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 2px;
+    letter-spacing: 0.05em;
+  }
+  .contact-link-arrow {
+    font-size: 18px;
+    color: var(--muted);
+    transition: transform 0.3s, color 0.3s;
+  }
+  .contact-link:hover .contact-link-arrow { transform: translate(4px, -4px); color: var(--charcoal); }
+
+  .contact-right {
+    padding: 60px;
+    background: var(--charcoal);
+  }
+  .contact-right h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--cream);
+    margin-bottom: 8px;
+  }
+  .contact-right p {
+    font-size: 13px;
+    font-weight: 300;
+    color: rgba(245,240,232,0.4);
+    margin-bottom: 40px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.05em;
+  }
+  .email-display {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 300;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 40px;
+  }
+  .availability-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border: 1px solid rgba(196,168,130,0.2);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.5);
+  }
+  .availability-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #6BCB77;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    padding: 40px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 300;
+    color: rgba(245,240,232,0.4);
+    text-decoration: none;
+  }
+  .footer-copy {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: rgba(245,240,232,0.2);
+    letter-spacing: 0.1em;
+  }
+
+  /* ANIMATIONS */
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.8s cubic-bezier(0.25,0.46,0.45,0.94),
+                transform 0.8s cubic-bezier(0.25,0.46,0.45,0.94);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 1024px) {
+    nav { padding: 24px 32px; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 120px 32px 80px; justify-content: flex-end; min-height: 100vh; }
+    section { padding: 80px 32px; }
+    .about { grid-template-columns: 1fr; gap: 48px; }
+    .about-right { padding-top: 0; }
+    .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-card.large { grid-column: span 1; aspect-ratio: 4/3; }
+    .process-steps { grid-template-columns: repeat(2, 1fr); }
+    .contact-section { grid-template-columns: 1fr; }
+    .contact-right { padding: 40px; }
+    footer { flex-direction: column; gap: 16px; text-align: center; }
+    .projects-header { flex-direction: column; align-items: flex-start; gap: 24px; }
+    .projects-header-right { text-align: left; max-width: 100%; }
+  }
+
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .process-steps { grid-template-columns: 1fr; }
+    .about-stat-grid { grid-template-columns: 1fr; }
+    .hero-name { font-size: 64px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Akin Nanju</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">UI/UX Designer · Nepal</div>
+    <h1 class="hero-name">
+      Akin<br>
+      <em>Nanju</em>
+    </h1>
+    <p class="hero-desc">
+      Crafting clean, intentional digital experiences where layout, colour, and interaction work in harmony — with purpose.
+    </p>
+    <div class="hero-cta">
+      <a href="#work" class="btn-primary">
+        View Work
+        <span>↓</span>
+      </a>
+      <a href="#contact" class="btn-secondary">
+        Get in touch
+        <span class="btn-arrow">→</span>
+      </a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="hero-grid"></div>
+      <div class="hero-initials">AN</div>
+      <div class="hero-badge">
+        <svg width="120" height="120" viewBox="0 0 120 120">
+          <path id="circlePath" d="M60,60 m-42,0 a42,42 0 1,1 84,0 a42,42 0 1,1 -84,0" fill="none"/>
+          <text font-family="DM Mono, monospace" font-size="9" fill="rgba(196,168,130,0.5)" letter-spacing="4">
+            <textPath href="#circlePath">UI/UX DESIGNER · AVAILABLE FOR WORK ·</textPath>
+          </text>
+        </svg>
+        <div class="hero-badge-center">✦</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item">Figma<span class="marquee-dot"></span></div>
+    <div class="marquee-item">UI Design<span class="marquee-dot"></span></div>
+    <div class="marquee-item">Wireframing<span class="marquee-dot"></span></div>
+    <div class="marquee-item">Prototyping<span class="marquee-dot"></span></div>
+    <div class="marquee-item">Auto Layout<span class="marquee-dot"></span></div>
+    <div class="marquee-item">Color Theory<span class="marquee-dot"></span></div>
+    <div class="marquee-item">Typography<span class="marquee-dot"></span></div>
+    <div class="marquee-item">Mobile Design<span class="marquee-dot"></span></div>
+    <div class="marquee-item">Interaction Design<span class="marquee-dot"></span></div>
+    <div class="marquee-item">Figma<span class="marquee-dot"></span></div>
+    <div class="marquee-item">UI Design<span class="marquee-dot"></span></div>
+    <div class="marquee-item">Wireframing<span class="marquee-dot"></span></div>
+    <div class="marquee-item">Prototyping<span class="marquee-dot"></span></div>
+    <div class="marquee-item">Auto Layout<span class="marquee-dot"></span></div>
+    <div class="marquee-item">Color Theory<span class="marquee-dot"></span></div>
+    <div class="marquee-item">Typography<span class="marquee-dot"></span></div>
+    <div class="marquee-item">Mobile Design<span class="marquee-dot"></span></div>
+    <div class="marquee-item">Interaction Design<span class="marquee-dot"></span></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-left">
+    <div class="section-label reveal">
+      <span>01</span> About Me
+      <div class="section-line"></div>
+    </div>
+    <h2 class="section-title reveal reveal-delay-1">
+      Turning ideas<br>into <em>meaningful</em><br>experiences
+    </h2>
+    <p class="about-text reveal reveal-delay-2">
+      I'm a student designer passionate about turning strong concepts into meaningful digital experiences. I create clean, engaging interfaces where layout, colour, and motion work together with purpose.
+    </p>
+    <p class="about-text reveal reveal-delay-3">
+      Through hands-on projects, I'm building my skills in modern UI patterns, animations, and interaction design — always pushing my limits to deliver polished, thoughtful work that feels intentional and balanced.
+    </p>
+  </div>
+  <div class="about-right">
+    <div class="about-stat-grid reveal">
+      <div class="about-stat">
+        <div class="stat-num">9+</div>
+        <div class="stat-label">Projects Completed</div>
+      </div>
+      <div class="about-stat">
+        <div class="stat-num">8</div>
+        <div class="stat-label">Core Skills</div>
+      </div>
+      <div class="about-stat">
+        <div class="stat-num">2</div>
+        <div class="stat-label">Platforms</div>
+      </div>
+      <div class="about-stat">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Curiosity</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<div class="skills-section" id="skills">
+  <div style="padding: 0 60px 80px; background: var(--cream);">
+    <div class="section-label reveal">
+      <span>02</span> Skill Set
+      <div class="section-line"></div>
+    </div>
+    <div class="skills-grid reveal reveal-delay-1">
+      <div class="skill-card">
+        <span class="skill-icon">🎨</span>
+        <div class="skill-name">Figma</div>
+        <div class="skill-desc">Primary design tool for all UI work</div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">⬡</span>
+        <div class="skill-name">UI Design</div>
+        <div class="skill-desc">Clean, purposeful interface design</div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">◻</span>
+        <div class="skill-name">Wireframing</div>
+        <div class="skill-desc">Structural layout and flow planning</div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">▷</span>
+        <div class="skill-name">Prototyping</div>
+        <div class="skill-desc">Interactive mockups and user flows</div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">⊞</span>
+        <div class="skill-name">Auto Layout</div>
+        <div class="skill-desc">Constraints, components & systems</div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">◉</span>
+        <div class="skill-name">Color & Typography</div>
+        <div class="skill-desc">Visual hierarchy and brand consistency</div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">📱</span>
+        <div class="skill-name">Mobile Design</div>
+        <div class="skill-desc">Responsive mobile-first interfaces</div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">🖥</span>
+        <div class="skill-name">Desktop Design</div>
+        <div class="skill-desc">Web layouts for all screen sizes</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section class="projects-section" id="work">
+  <div class="section-label">
+    <span style="color: rgba(196,168,130,0.5);">03</span> Selected Work
+    <div class="section-line"></div>
+  </div>
+  <div class="projects-header">
+    <h2 class="section-title reveal">
+      Projects that<br>speak for<br>themselves
+    </h2>
+    <p class="projects-header-right reveal">
+      A selection of UI/UX work spanning redesigns, concept apps, and landing pages.
+    </p>
+  </div>
+  <div class="projects-grid">
+
+    <div class="project-card large reveal">
+  <img class="project-img" src="https://images.unsplash.com/photo-1615461066841-6116e61058f4?w=1400&q=80&auto=format" alt="Blood-Link">
+  <div class="project-overlay">
+    <span class="project-num">01</span>
+    <div class="project-tags">
+      <span class="project-tag">App Design</span>
+      <span class="project-tag">Healthcare</span>
+    </div>
+    <div class="project-title">Blood-Link</div>
+    <div class="project-sub">Emergency blood donor coordination platform</div>
+  </div>
+  <a href="https://www.behance.net/gallery/248058317/Blood-LinkEmergency-Blood-Donor-Coordination-Platform" target="_blank" class="project-link-btn">↗</a>
+</div>
+
+
+    <div class="project-card reveal">
+  <img class="project-img" src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=800&q=80&auto=format" alt="Google Classroom">
+  <div class="project-overlay">
+    <span class="project-num">02</span>
+    <div class="project-tags">
+      <span class="project-tag">Redesign</span>
+      <span class="project-tag">Mobile</span>
+      <span class="project-tag">Education</span>
+    </div>
+    <div class="project-title">Google Classroom Redesign</div>
+    <div class="project-sub">Student-focused mobile interface overhaul</div>
+  </div>
+  <a href="https://www.behance.net/gallery/244121307/Google-Classroom-Mobile-Redesign-Student-Focused" target="_blank" class="project-link-btn">↗</a>
+</div>
+
+
+   <div class="project-card reveal">
+  <img class="project-img" src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=800&q=80&auto=format" alt="Yeti Airlines">
+  <div class="project-overlay">
+    <span class="project-num">03</span>
+    <div class="project-tags">
+      <span class="project-tag">Redesign</span>
+      <span class="project-tag">Web</span>
+    </div>
+    <div class="project-title">Yeti Airlines</div>
+    <div class="project-sub">Airline website redesign concept</div>
+  </div>
+  <a href="https://www.behance.net/gallery/240696863/Yeti-Airlines-Redesign" target="_blank" class="project-link-btn">↗</a>
+</div>
+
+   <div class="project-card reveal">
+  <img class="project-img" src="https://images.unsplash.com/photo-1493612276216-ee3925520721?w=800&q=80&auto=format" alt="MoodSync">
+  <div class="project-overlay">
+    <span class="project-num">04</span>
+    <div class="project-tags">
+      <span class="project-tag">App Design</span>
+      <span class="project-tag">Wellness</span>
+    </div>
+    <div class="project-title">MoodSync</div>
+    <div class="project-sub">Emotional wellness mobile app</div>
+  </div>
+  <a href="https://www.behance.net/gallery/238335987/Mood-Sync" target="_blank" class="project-link-btn">↗</a>
+</div>
+
+
+    <div class="project-card reveal">
+  <img class="project-img" src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800&q=80&auto=format" alt="BiteSwift">
+  <div class="project-overlay">
+    <span class="project-num">05</span>
+    <div class="project-tags">
+      <span class="project-tag">App Design</span>
+      <span class="project-tag">Food & Delivery</span>
+    </div>
+    <div class="project-title">BiteSwift</div>
+    <div class="project-sub">Food delivery app UI concept</div>
+  </div>
+  <a href="https://www.behance.net/gallery/237292955/Bite-Swift" target="_blank" class="project-link-btn">↗</a>
+</div>
+
+
+</section>
+
+<!-- PROCESS -->
+<section class="process-section" id="process">
+  <div class="section-label reveal">
+    <span>04</span> My Process
+    <div class="section-line"></div>
+  </div>
+  <h2 class="section-title reveal">How I approach<br>every project</h2>
+  <div class="process-steps">
+    <div class="process-step reveal">
+      <span class="step-num">01</span>
+      <div class="step-title">Discover</div>
+      <div class="step-desc">Understand the problem deeply. Research users, context, and constraints before touching Figma.</div>
+    </div>
+    <div class="process-step reveal reveal-delay-1">
+      <span class="step-num">02</span>
+      <div class="step-title">Define</div>
+      <div class="step-desc">Clarify goals and success metrics. Wireframe the structure and map user flows.</div>
+    </div>
+    <div class="process-step reveal reveal-delay-2">
+      <span class="step-num">03</span>
+      <div class="step-title">Design</div>
+      <div class="step-desc">Build high-fidelity visuals with careful attention to layout, colour, and motion.</div>
+    </div>
+    <div class="process-step reveal reveal-delay-3">
+      <span class="step-num">04</span>
+      <div class="step-title">Refine</div>
+      <div class="step-desc">Iterate on feedback, polish every detail until the design feels intentional and complete.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-left">
+    <div class="section-label reveal">
+      <span>05</span> Contact
+      <div class="section-line"></div>
+    </div>
+    <h2 class="section-title reveal">
+      Let's build<br>something <em>great</em><br>together
+    </h2>
+    <p class="about-text reveal" style="margin-bottom: 48px;">
+      I'm always open to new opportunities, collaborations, and interesting conversations about design.
+    </p>
+    <div class="contact-links reveal">
+      <a href="mailto:akinnanju4@gmail.com" class="contact-link">
+        <div class="contact-link-left">
+          <div class="contact-link-icon">✉</div>
+          <div>
+            <div class="contact-link-name">Email</div>
+            <div class="contact-link-handle">akinnanju4@gmail.com</div>
+          </div>
+        </div>
+        <span class="contact-link-arrow">↗</span>
+      </a>
+      <a href="https://www.linkedin.com/in/akin-nanju/" target="_blank" class="contact-link">
+        <div class="contact-link-left">
+          <div class="contact-link-icon">in</div>
+          <div>
+            <div class="contact-link-name">LinkedIn</div>
+            <div class="contact-link-handle">akin-nanju</div>
+          </div>
+        </div>
+        <span class="contact-link-arrow">↗</span>
+      </a>
+      <a href="https://www.behance.net/akinnanju1" target="_blank" class="contact-link">
+        <div class="contact-link-left">
+          <div class="contact-link-icon">Be</div>
+          <div>
+            <div class="contact-link-name">Behance</div>
+            <div class="contact-link-handle">akinnanju1</div>
+          </div>
+        </div>
+        <span class="contact-link-arrow">↗</span>
+      </a>
+    </div>
+  </div>
+  <div class="contact-right reveal">
+    <h3>Open to opportunities</h3>
+    <p>Currently based in Nepal</p>
+    <div class="email-display">
+      <span>✉</span>
+      akinnanju4@gmail.com
+    </div>
+    <div class="availability-badge">
+      <div class="availability-dot"></div>
+      Available for freelance work
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="footer-logo">Akin Nanju</a>
+  <p class="footer-copy">© 2026 Akin Nanju. All rights reserved.</p>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+
+  function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+  reveals.forEach(el => observer.observe(el));
+
+  // Hero reveal on load
+  setTimeout(() => {
+    document.querySelectorAll('.hero .reveal').forEach(el => el.classList.add('visible'));
+  }, 100);
+</script>
+</body>
+</html>
